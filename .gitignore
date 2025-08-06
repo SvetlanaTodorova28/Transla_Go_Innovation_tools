@@ -556,14 +556,16 @@ MigrationBackup/
 **/bin/
 **/obj/
 *.dll
+*.onnx
+
+# Python virtual environment
+venv/
+src/TranslaGoWhisper_Api/venv/
+src/TranslaGoCoquiTts_Api/venv/
+src/TranslaGoWhisper_Api/venv
+src/TranslaGoCoquiTts_Api/venv
+.env
+src/TranslaGoApi/wwwroot/audio/*.wav
 
 
 # End of https://www.toptal.com/developers/gitignore/api/macos,rider,intellij,vs
-# Xcode
-*.xcuserstate
-*.xcworkspace
-*.xcodeproj/*
-*.swiftpm/
-.build/
-DerivedData/
-
