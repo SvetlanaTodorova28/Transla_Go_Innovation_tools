@@ -1,0 +1,20 @@
+//
+//  Untitled.swift
+//  TranslaGoWatch
+//
+//  Created by Svetlana Todorova on 18/05/2025.
+//
+
+"Start Speaking" = "Sprechen starten";
+"Listening..." = "Zuhören...";
+"Translate" = "Übersetzen";
+"Detected:" = "Erkannt:";
+"Choose Language" = "Sprache wählen";
+"Uploading..." = "Hochladen...";
+"Translating..." = "Übersetzen...";
+"Error:" = "Fehler:";
+"Listen" = "Anhören";
+"We couldn't understand your speech. Try speaking more clearly, or use your iPhone for better recording quality." = "Wir konnten Ihre Sprache nicht verstehen. Versuchen Sie, deutlicher zu sprechen oder verwenden Sie Ihr iPhone für bessere Aufnahmequalität.";
+"Upload failed:" = "Upload fehlgeschlagen:";
+"Translation failed:" = "Übersetzung fehlgeschlagen:";
+"Location not available." = "Standort nicht verfügbar.";

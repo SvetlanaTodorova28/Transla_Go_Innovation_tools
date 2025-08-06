@@ -1,0 +1,5 @@
+python-multipart
+openai-whisper
+torch
+fastapi
+uvicorn

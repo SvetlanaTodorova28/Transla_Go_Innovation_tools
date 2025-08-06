@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TranslaGoApi", "..\TranslaGoApi\TranslaGoApi.csproj", "{0D7DD44C-DA6D-406C-B48A-E8391843DEEE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TranslaGoModel", "..\TranslaGoModel\TranslaGoModel.csproj", "{2DEF24E8-573C-4C5F-B5D4-DF8DAED1D24B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0D7DD44C-DA6D-406C-B48A-E8391843DEEE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0D7DD44C-DA6D-406C-B48A-E8391843DEEE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0D7DD44C-DA6D-406C-B48A-E8391843DEEE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0D7DD44C-DA6D-406C-B48A-E8391843DEEE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2DEF24E8-573C-4C5F-B5D4-DF8DAED1D24B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2DEF24E8-573C-4C5F-B5D4-DF8DAED1D24B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2DEF24E8-573C-4C5F-B5D4-DF8DAED1D24B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2DEF24E8-573C-4C5F-B5D4-DF8DAED1D24B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

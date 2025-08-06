@@ -1,0 +1,248 @@
+@page "/"
+@using TranslaGoPWA.Models.LanguageModel
+@using TranslaGoPWA.Models.Translation
+@using TranslaGoPWA.Services.Interfaces
+@inject ITranslationService TranslationService
+@inject IJSRuntime JS
+
+<div class="main-container">
+    <h1 class="title">Text Translator</h1>
+    
+    @if (IsLoading)
+    {
+        <p class="info-text">Loading languages...</p>
+    }
+    else if (SuggestedLanguages?.Any() == true)
+    {
+        <label class="label">Choose Language</label>
+        <select class="select"
+                value="@SelectedTargetLanguageCode"
+                @onchange="async e => await HandleLanguageChanged(e)">
+            @foreach (var lang in SuggestedLanguages)
+            {
+                <option value="@lang.Code">@lang.Name</option>
+            }
+        </select>
+
+        <textarea class="textarea"
+                  placeholder="Type text to translate..."
+                  @bind="OriginalText"
+                  @oninput="HandleTextChanged">
+        </textarea>
+
+        <button class="action-button @(IsTranslating ? "pulse" : "")"
+                @onclick="TranslateText"
+                disabled="@IsTranslating">
+            @(IsTranslating ? "Translating..." : "Translate")
+        </button>
+
+        @if (!string.IsNullOrWhiteSpace(TranslatedText))
+        {
+            <label class="label">Translation:</label>
+            <textarea class="textarea" readonly>@TranslatedText</textarea>
+        }
+
+        @if (CachedSuggestions?.Any() == true)
+        {
+            <div class="suggestion-list">
+                <p class="info-text">💡 Suggestions from cache:</p>
+                <ul>
+                    @foreach (var item in CachedSuggestions)
+                    {
+                        <li @onclick="@(() => SelectSuggestion(item.Translated))">
+                            <strong>@item.Original:</strong> @item.Translated
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+    }
+    else
+    {
+        <p class="info-text error">Could not load languages. Check location settings.</p>
+    }
+
+    @if (IsTranslating)
+    {
+        <div class="loader-container">
+            <div class="loader"></div>
+        </div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+    {
+        <p class="error">@ErrorMessage</p>
+    }
+    <div class="button-container">
+        @if (CanInstall)
+        {
+            <button class="install-button" @onclick="InstallPwa">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                    <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Install App</span>
+            </button>
+
+        }
+    </div>
+</div>
+
+@code {
+    private List<LanguageModel> SuggestedLanguages = new();
+    private string SelectedTargetLanguageCode = "en";
+    private string OriginalText = string.Empty;
+    private string TranslatedText = string.Empty;
+    private string CachedSuggestion = string.Empty;
+    private List<(string Original, string Translated)> CachedSuggestions = new();
+
+    private bool IsLoading = true;
+    private bool IsTranslating = false;
+    private bool CanInstall = false;
+    private string? ErrorMessage;
+
+    private DateTime _lastSuggestionLookup = DateTime.MinValue;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var location = await JS.InvokeAsync<LocationResult>("getCurrentLocation");
+            var result = await TranslationService.GetSuggestedLanguagesAsync(location.Latitude, location.Longitude);
+
+            if (result.IsSuccess && result.Data.Any())
+            {
+                SuggestedLanguages = result.Data;
+                SelectedTargetLanguageCode = SuggestedLanguages.First().Code;
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Init error: {ex.Message}");
+        }
+        finally
+        {
+            IsLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            CanInstall = await JS.InvokeAsync<bool>("installPromptIsAvailable");
+            StateHasChanged();
+        }
+    }
+
+    private async Task TranslateText()
+    {
+        IsTranslating = true;
+        ErrorMessage = null;
+        TranslatedText = string.Empty;
+
+        try
+        {
+            var result = await TranslationService.TranslateTextAsync(new TranslateTextRequestDto
+            {
+                OriginalText = OriginalText,
+                ToLanguageCode = SelectedTargetLanguageCode
+            });
+
+            TranslatedText = result.IsSuccess
+                ? result.Data.TranslatedText
+                : "[Error: could not translate]";
+        }
+        catch (Exception ex)
+        {
+            TranslatedText = $"[Unhandled exception: {ex.Message}]";
+        }
+        finally
+        {
+            IsTranslating = false;
+        }
+    }
+
+    private async Task UpdateCachedSuggestions()
+    {
+        CachedSuggestions.Clear();
+        CachedSuggestion = string.Empty;
+
+        if (string.IsNullOrWhiteSpace(OriginalText))
+            return;
+
+        try
+        {
+            var results = await JS.InvokeAsync<List<Dictionary<string, string>>>(
+                "findCachedTranslations",
+                OriginalText,
+                SelectedTargetLanguageCode
+            );
+            Console.WriteLine("✅ JS Result:");
+            foreach (var d in results)
+            {
+                Console.WriteLine(string.Join(", ", d.Select(kv => $"{kv.Key}={kv.Value}")));
+            }
+
+
+            CachedSuggestions = results
+                .Select(d => (d["original"], d["translated"]))
+                .ToList();
+
+
+            if (CachedSuggestions.Any())
+            {
+                CachedSuggestion = CachedSuggestions.First().Translated;
+            }
+
+            Console.WriteLine($"✅ CachedSuggestions.Count = {CachedSuggestions.Count}");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"⚠️ JSInterop error: {ex.Message}");
+        }
+
+        StateHasChanged();
+    }
+
+    private async void HandleTextChanged(ChangeEventArgs e)
+    {
+        var input = e?.Value?.ToString() ?? string.Empty;
+        OriginalText = input;
+
+        var now = DateTime.Now;
+        if ((now - _lastSuggestionLookup).TotalMilliseconds < 300)
+            return;
+
+        _lastSuggestionLookup = now;
+        await UpdateCachedSuggestions();
+    }
+
+    private async Task HandleLanguageChanged(ChangeEventArgs e)
+    {
+        Console.WriteLine($"🔄 Language changed to: {e.Value}");
+        SelectedTargetLanguageCode = e.Value?.ToString() ?? "en";
+        CachedSuggestions.Clear();
+        CachedSuggestion = string.Empty;
+        TranslatedText = string.Empty;
+        await UpdateCachedSuggestions();
+    }
+
+    private async Task InstallPwa()
+    {
+        var installed = await JS.InvokeAsync<bool>("showInstallPrompt");
+        Console.WriteLine(installed ? "✅ App installed!" : "❌ Installation dismissed or failed.");
+    }
+
+    private void SelectSuggestion(string translated)
+    {
+        TranslatedText = translated;
+        CachedSuggestions.Clear();
+    }
+
+    private class LocationResult
+    {
+        public double Latitude { get; set; }
+        public double Longitude { get; set; }
+    }
+}

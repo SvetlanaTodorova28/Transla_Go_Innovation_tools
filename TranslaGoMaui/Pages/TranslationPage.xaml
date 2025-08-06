@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TranslaGoMaui.Pages.TranslationPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:res="clr-namespace:TranslaGoMaui.Resources.Localization"
+    xmlns:vm="clr-namespace:TranslaGoMaui.ViewModels"
+    x:DataType="vm:TranslationViewModel"
+    HideSoftInputOnTapped="True"
+    Title=""
+    NavigationPage.HasNavigationBar="False"
+    Style="{StaticResource CustomPageStyle}">
+
+  <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+          
+            <Border
+                x:Name="ListeningButtonBorder"
+                StrokeThickness="0"
+                BackgroundColor="Transparent"
+                StrokeShape="RoundRectangle 12">
+    
+                <Button
+                    x:Name="ListeningButton"
+                    Style="{StaticResource ListeningButtonStyle}"
+                    BackgroundColor="{Binding ListeningButtonBackgroundColor}"
+                    Text="{Binding ListeningButtonText}"
+                    Command="{Binding ToggleListeningCommand}">
+                </Button>
+    
+            </Border>
+
+           
+            <Border Style="{StaticResource BaseBorderStyle}">
+                <Grid>
+                    <Editor 
+                        Text="{Binding RecognizedText}" 
+                        Style="{StaticResource BaseEditorStyle}"
+                        IsVisible="{Binding IsRecognizing, Converter={StaticResource InverseBoolConverter}}" />
+        
+                    <ActivityIndicator 
+                        IsRunning="{Binding IsRecognizing}" 
+                        IsVisible="{Binding IsRecognizing}"
+                        Color="{StaticResource AccentOrange}" 
+                        HorizontalOptions="Center" 
+                        VerticalOptions="Center" 
+                        WidthRequest="90"
+                        HeightRequest="90"/>
+                </Grid>
+            </Border>
+
+            
+          
+            
+            <Label Text="{x:Static res:PublicResources.ChooseLanguage}" Style="{StaticResource BaseLabelStyle}" />
+
+            <Picker 
+                ItemsSource="{Binding SuggestedLanguages}" 
+                SelectedItem="{Binding SelectedTargetLanguage}" 
+                Style="{StaticResource BasePickerStyle}" />
+
+            <Button 
+                Text="{x:Static res:PublicResources.Translate}" 
+                Command="{Binding TranslateCommand}" 
+                Style="{StaticResource BaseButtonStyle}" />
+            
+         
+            <Border
+                Style="{StaticResource BaseBorderStyle}">
+                <Grid>
+                <Editor 
+                Text="{Binding TranslatedText}" 
+                Style="{StaticResource BaseEditorStyle}" 
+                />
+                <ActivityIndicator 
+                    IsRunning="{Binding IsTranslating}" 
+                    IsVisible="{Binding IsTranslating}"
+                    Color="{StaticResource AccentOrange}" 
+                    HorizontalOptions="Center" 
+                    WidthRequest="120"
+                    HeightRequest="120" />
+                </Grid>
+            </Border>
+            <Button Text="{x:Static res:PublicResources.Listen}" 
+                    Command="{Binding SpeakTranslationCommand}" 
+                    Style="{StaticResource BaseButtonStyle}" />
+            <ActivityIndicator 
+                IsRunning="{Binding IsSpeaking}" 
+                IsVisible="{Binding IsSpeaking}"
+                Color="{StaticResource AccentOrange}"
+                WidthRequest="120"
+                HeightRequest="120"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

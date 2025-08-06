@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Kleuren -->
+    <Color x:Key="PrimaryDarkBlue">#00008B</Color> 
+    <Color x:Key="PrimaryOrange">#F4A844</Color>    
+    <Color x:Key="AccentLightBlue">#00BFFF</Color>  
+    <Color x:Key="LightGrayBackground">#F5F5F5</Color>
+    <Color x:Key="AccentOrange">OrangeRed</Color>
+
+    <!-- Schaduw -->
+    <Shadow x:Key="BasicShadow"
+            Brush="Black"
+            Opacity="0.2"
+            Offset="0,4"
+            Radius="8" />
+
+    <!-- Standaard Button Style -->
+    <Style x:Key="BaseButtonStyle" TargetType="Button">
+        <Setter Property="FontFamily" Value="PlayBold" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="HeightRequest" Value="60" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="BackgroundColor" Value="{StaticResource AccentLightBlue}" />
+        <Setter Property="Shadow" Value="{StaticResource BasicShadow}" />
+        <Setter Property="Margin" Value="0,15,0,5" />
+    </Style>
+
+    <!-- Start Listening Button -->
+    <Style x:Key="ListeningButtonStyle" TargetType="Button">
+        <Setter Property="FontFamily" Value="PlayBold" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="HeightRequest" Value="60" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="BackgroundColor" Value="{StaticResource AccentLightBlue}" />
+        <Setter Property="Shadow" Value="{StaticResource BasicShadow}" />
+        <Setter Property="Margin" Value="0,15,0,5" />
+    </Style>
+    
+
+    <!-- Picker Style -->
+    <Style x:Key="BasePickerStyle" TargetType="Picker">
+        <Setter Property="FontFamily" Value="PlayBold" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="{StaticResource PrimaryDarkBlue}" />
+        <Setter Property="BackgroundColor" Value="White" />
+        <Setter Property="Margin" Value="0,10,0,10" />
+    </Style>
+
+    <!-- Label Style -->
+    <Style x:Key="BaseLabelStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="PlayBold" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="TextColor" Value="{StaticResource PrimaryDarkBlue}" />
+        <Setter Property="Margin" Value="0,10,0,5" />
+    </Style>
+    
+    <!-- ContentPage Style -->
+    <Style x:Key="CustomPageStyle" TargetType="ContentPage">
+        <Setter Property="BackgroundColor" Value="#F4A844" />
+        <Setter Property="Opacity" Value="1.4" />
+    </Style>
+    
+    <!-- Editor Style -->
+    <Style x:Key="BaseEditorStyle" TargetType="Editor">
+        <Setter Property="Opacity" Value ="1.4"/>
+        <Setter Property="BackgroundColor" Value="Transparent"></Setter>
+        <Setter Property="TextColor" Value="Black" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="HeightRequest" Value="100" />
+        <Setter Property="Margin" Value="0,10,0,10" />
+        <Setter Property="Shadow">
+            <Setter.Value>
+                <Shadow Brush="#80000000" Offset="5,5" Radius="10" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
+    <!-- Border Style -->
+    <Style x:Key="BaseBorderStyle" TargetType="Border">
+        <Setter Property="Shadow" Value="{StaticResource BasicShadow}" />
+        <Setter Property="Opacity" Value="0.7" />
+        <Setter Property="Margin" Value="0, 5" />
+        <Setter Property="Padding" Value="5" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 12"></Setter>
+    </Style>
+
+c
+
+</ResourceDictionary>

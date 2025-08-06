@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+            
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="ChooseLanguage" xml:space="preserve">
+  <value>Kies taal</value>
+</data>
+    <data name="Error" xml:space="preserve">
+  <value>Fout</value>
+</data>
+    <data name="StartSpeaking" xml:space="preserve">
+  <value>Begin met spreken</value>
+</data>
+    <data name="StopSpeaking" xml:space="preserve">
+  <value>Stop met spreken</value>
+</data>
+    <data name="Listening" xml:space="preserve">
+  <value>Luistert...</value>
+</data>
+    <data name="Translate" xml:space="preserve">
+  <value>Vertaal</value>
+</data>
+    <data name="Uploading" xml:space="preserve">
+  <value>Bezig met uploaden...</value>
+</data>
+    <data name="Translating" xml:space="preserve">
+  <value>Bezig met vertalen...</value>
+</data>
+    <data name="Listen" xml:space="preserve">
+  <value>Luister</value>
+</data>
+    <data name="UploadFailed" xml:space="preserve">
+  <value>Uploaden mislukt:</value>
+</data>
+    <data name="TranslationFailed" xml:space="preserve">
+  <value>Vertaling mislukt:</value>
+</data>
+    <data name="NoSpeech" xml:space="preserve">
+  <value>We konden je spraak niet begrijpen. Spreek duidelijker of gebruik je iPhone voor betere kwaliteit.</value>
+</data>
+    <data name="LocationUnavailable" xml:space="preserve">
+  <value>Locatie niet beschikbaar.</value>
+</data>
+    <data name="FailedToLoadLanguages" xml:space="preserve"><value>Kon voorgestelde talen niet laden.</value></data>
+    <data name="RecordingFailed" xml:space="preserve"><value>Opname mislukt.</value></data>
+    <data name="StopRecordingFailed" xml:space="preserve"><value>Stoppen van opname mislukt.</value></data>
+    <data name="PleaseEnterTextAndLanguage" xml:space="preserve"><value>Voer tekst in en selecteer een doeltaal.</value></data>
+    <data name="PleaseTranslateFirst" xml:space="preserve"><value>Vertaal eerst de tekst en selecteer een doeltaal.</value></data>
+    <data name="NoSpeech" xml:space="preserve"><value>We konden je spraak niet verstaan. Probeer duidelijker te spreken of gebruik je iPhone voor betere opnamekwaliteit.</value></data>
+    <data name="UnknownError" xml:space="preserve"><value>Er is een onbekende fout opgetreden.</value></data>
+</root>

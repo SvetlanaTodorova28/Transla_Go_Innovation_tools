@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+            
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="StartSpeaking" xml:space="preserve"><value>Commencer à parler</value></data>
+    <data name="ChooseLanguage" xml:space="preserve"><value>Choisir la langue</value></data>
+    <data name="StopSpeaking" xml:space="preserve"><value>Arrêter de parler</value></data>
+    <data name="Listening" xml:space="preserve"><value>Écoute...</value></data>
+    <data name="Translate" xml:space="preserve"><value>Traduire</value></data>
+    <data name="Uploading" xml:space="preserve"><value>Téléchargement...</value></data>
+    <data name="Translating" xml:space="preserve"><value>Traduction...</value></data>
+    <data name="Listen" xml:space="preserve"><value>Écouter</value></data>
+    <data name="Error" xml:space="preserve"><value>Erreur</value></data>
+    <data name="UploadFailed" xml:space="preserve"><value>Échec du téléchargement :</value></data>
+    <data name="TranslationFailed" xml:space="preserve"><value>Échec de la traduction :</value></data>
+    <data name="NoSpeech" xml:space="preserve"><value>Nous n'avons pas compris votre voix. Essayez de parler plus clairement ou utilisez votre iPhone pour une meilleure qualité sonore.</value></data>
+    <data name="LocationUnavailable" xml:space="preserve"><value>Localisation non disponible.</value></data>
+    <data name="FailedToLoadLanguages" xml:space="preserve"><value>Échec du chargement des langues suggérées.</value></data>
+    <data name="RecordingFailed" xml:space="preserve"><value>L'enregistrement a échoué.</value></data>
+    <data name="StopRecordingFailed" xml:space="preserve"><value>L'arrêt de l'enregistrement a échoué.</value></data>
+    <data name="PleaseEnterTextAndLanguage" xml:space="preserve"><value>Veuillez entrer un texte et sélectionner une langue.</value></data>
+    <data name="PleaseTranslateFirst" xml:space="preserve"><value>Veuillez d'abord traduire le texte et sélectionner une langue.</value></data>
+    <data name="UnknownError" xml:space="preserve"><value>Une erreur inconnue s'est produite.</value></data>
+</root>

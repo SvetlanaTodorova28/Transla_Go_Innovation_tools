@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TranslaGo</title>
+    <base href="/" />
+    <!--<link rel="stylesheet" href="css/bootstrap/bootstrap.min.css" />-->
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="TranslaGoPWA.styles.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&display=swap" rel="stylesheet" />
+    <link href="manifest.webmanifest" rel="manifest" />
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+</head>
+<script>
+    window.getCurrentLocation = async function () {
+        return new Promise((resolve, reject) => {
+            if (!navigator.geolocation) {
+                reject("Geolocation not supported");
+            }
+            navigator.geolocation.getCurrentPosition(
+                (pos) => resolve({
+                    latitude: pos.coords.latitude,
+                    longitude: pos.coords.longitude
+                }),
+                (err) => reject(err.message)
+            );
+        });
+    };
+</script>
+<script>
+    let deferredPrompt;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        window.dispatchEvent(new Event("installPromptAvailable"));
+    });
+
+    window.showInstallPrompt = async () => {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const result = await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            return result.outcome === 'accepted';
+        }
+        return false;
+    };
+
+    window.installPromptIsAvailable = () => {
+        return !!deferredPrompt;
+    };
+</script>
+<script>
+    if ('serviceWorker' in navigator) {
+        
+        const swFile = 'service-worker.js';
+
+        navigator.serviceWorker.register(swFile)
+            .then(registration => {
+                console.log(`✅ Service Worker geregistreerd: ${swFile}, scope:`, registration.scope);
+            })
+            .catch(error => {
+                console.error(`❌ Fout bij registratie van ${swFile}:`, error);
+            });
+    }
+</script>
+<script>
+    window.findCachedTranslations = async function (partialText, toLang) {
+        console.log("🔍 Zoek cache voor:", partialText, "→", toLang);
+        const matches = [];
+
+        try {
+            const cache = await caches.open("offline-cache-v1-translations");
+            const requests = await cache.keys();
+
+            if (requests.length === 0) {
+                console.warn("⚠️ Geen vertaal-cache requests gevonden.");
+                return [];
+            }
+
+            for (const request of requests) {
+                const url = new URL(request.url);
+
+                console.log("🔎 Cache entry:", url.href);
+
+                if (!url.pathname.startsWith("/offline/translate")) continue;
+
+                const text = url.searchParams.get("text") || "";
+                const to = url.searchParams.get("to") || "";
+
+                console.log("🧪 Analyse:", { text, to });
+
+                if (
+                    to.trim().toLowerCase() === toLang.trim().toLowerCase() &&
+                    text.toLowerCase().startsWith(partialText.toLowerCase())
+                ) {
+                    const response = await cache.match(request);
+                    if (response) {
+                        const json = await response.json();
+                        matches.push({
+                            original: text,
+                            translated: json.translatedText || "[missing]"
+                        });
+                    }
+                }
+            }
+            console.log("📦 Gevonden suggesties:", matches);
+            return matches;
+        } catch (err) {
+            console.error("❌ Fout bij zoeken naar cached translations:", err);
+            return [];
+        }
+    };
+</script>
+
+<body>
+    <div id="app">
+        <svg class="loading-progress">
+            <circle r="40%" cx="50%" cy="50%" />
+            <circle r="40%" cx="50%" cy="50%" />
+        </svg>
+        <div class="loading-progress-text"></div>
+    </div>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+
+</html>
